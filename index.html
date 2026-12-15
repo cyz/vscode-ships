@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script>
+      (() => {
+        const param = new URLSearchParams(window.location.search).get("clawpilotTheme");
+        const theme = param === "dark" ? "dark" : "light";
+        document.documentElement.setAttribute("data-theme", theme);
+      })();
+    </script>
+    <title>VS Code Ships | December 2026</title>
+    <meta name="description" content="Explore 38 December VS Code updates, from small editor improvements to agent workflows. Open any feature to read its official release notes.">
+    <meta name="theme-color" content="#ffffff">
+    <link rel="icon" href="./assets/vscode.png" type="image/png">
+    <link rel="stylesheet" href="./assets/styles.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#release-features">Skip to the updates</a>
+    <div class="page">
+      <header class="masthead">
+        <div class="masthead__identity">
+          <img class="brand-mark" src="./assets/vscode.png" alt="" width="64" height="64">
+          <div>
+            <h1>What did we ship for<br class="desktop-break"> VS Code in December?</h1>
+          </div>
+        </div>
+        <div class="masthead__meta">
+          <a href="https://code.visualstudio.com/updates/" target="_blank" rel="noopener noreferrer" aria-describedby="link-behavior">code.visualstudio.com</a>
+          <p><time datetime="2026-12-01">Dec 1</time> – <time datetime="2026-12-15">Dec 15, 2026</time> <span aria-hidden="true">·</span> v1.149 – v1.151</p>
+        </div>
+      </header>
+
+      <main>
+        <p class="sr-only" id="link-behavior">Feature links open the official release notes in a new tab.</p>
+
+        <div class="release-layout">
+          <aside class="shipped" aria-labelledby="shipped-heading">
+            <h2 id="shipped-heading"><span aria-hidden="true">🚢</span> Shipped</h2>
+            <dl class="stats">
+              <div class="stat"><dt><span aria-hidden="true">🔀</span><span class="stat__label">pull requests merged</span></dt><dd>912</dd></div>
+              <div class="stat"><dt><span aria-hidden="true">✨</span><span class="stat__label">feature requests shipped</span></dt><dd>69</dd></div>
+              <div class="stat"><dt><span aria-hidden="true">🐛</span><span class="stat__label">bugs fixed</span></dt><dd>367</dd></div>
+              <div class="stat"><dt><span aria-hidden="true">⚡</span><span class="stat__label">performance wins</span></dt><dd>15</dd></div>
+              <div class="stat"><dt><span aria-hidden="true">✅</span><span class="stat__label">issues closed</span></dt><dd>1,186</dd></div>
+              <div class="stat"><dt><span aria-hidden="true">🚀</span><span class="stat__label">weekly Stable releases <span class="stat__detail">(v1.149 – v1.151)</span></span></dt><dd>3</dd></div>
+              <div class="stat"><dt><span aria-hidden="true">👥</span><span class="stat__label">contributors</span></dt><dd>55</dd></div>
+              <div class="stat"><dt><span aria-hidden="true">＋</span><span class="stat__label">lines added</span></dt><dd>335K</dd></div>
+            </dl>
+            <p class="shipped__note">Merged in December<span class="sr-only"> 1–15, 2026. A snapshot from the December release graphic, not live metrics.</span></p>
+          </aside>
+
+          <section class="release-region" aria-labelledby="updates-heading" aria-describedby="updates-description">
+            <h2 class="sr-only" id="updates-heading">December updates</h2>
+            <p class="sr-only" id="updates-description">Features are grouped by size of change and how noticeable they are. These editorial categories are not a measured ranking.</p>
+            <div class="feature-columns" id="release-features" tabindex="-1">
+              <div class="chart-axes" aria-hidden="true">
+                <div class="chart-axis chart-axis--vertical"><span></span></div>
+                <div class="chart-axis chart-axis--horizontal"><span></span></div>
+                <span class="chart-label chart-label--noticed">↑ Everyone notices</span>
+                <span class="chart-label chart-label--hood">↓ Under the hood</span>
+                <span class="chart-label chart-label--tiny">← Tiny</span>
+                <span class="chart-label chart-label--huge">Huge →</span>
+                <span class="chart-label chart-label--tweak">tweak</span>
+                <span class="chart-label chart-label--nice">nice</span>
+                <span class="chart-label chart-label--big">big</span>
+                <span class="chart-label chart-label--massive">massive</span>
+              </div>
+              <section class="release-column release-column--big-loud" aria-labelledby="big-loud">
+                <h3 id="big-loud">Big and loud</h3>
+                <ul class="features">
+                  <li style="--x: 13%; --y: 10%">
+                    <a class="feature" href="https://code.visualstudio.com/updates/v1_151#_edit-mermaid-flowcharts-in-the-markdown-editor-experimental" target="_blank" rel="noopener noreferrer" aria-describedby="link-behavior">
+                      <span class="feature__emoji" aria-hidden="true">📊</span>
+                      <span class="feature__copy"><span class="feature__title">Edit Mermaid flowcharts</span><span class="feature__detail">Edit diagram nodes and arrows</span><span class="feature__status">Experimental</span></span>
+                    </a>
+                  </li>
+                  <li style="--x: 43%; --y: 11%">
+                    <a class="feature" href="https://code.visualstudio.com/updates/v1_150#_continue-sessions-on-the-web-or-on-your-phone-experimental" target="_blank" rel="noopener noreferrer" aria-describedby="link-behavior">
+                      <span class="feature__emoji" aria-hidden="true">📱</span>
+                      <span class="feature__copy"><span class="feature__title">Continue on web or mobile</span><span class="feature__detail">Resume sessions on another device</span><span class="feature__status">Experimental</span></span>
+                    </a>
+                  </li>
+                  <li style="--x: 76%; --y: 10%">
+                    <a class="feature" href="https://code.visualstudio.com/updates/v1_151#_github-environments-are-generally-available" target="_blank" rel="noopener noreferrer" aria-describedby="link-behavior">
+                      <span class="feature__emoji" aria-hidden="true">🌍</span>
+                      <span class="feature__copy"><span class="feature__title">GitHub Environments GA</span><span class="feature__detail">Access your machine remotely</span></span>
+                    </a>
+                  </li>
+                  <li style="--x: 15%; --y: 28%">
+                    <a class="feature" href="https://code.visualstudio.com/updates/v1_151#_insert-content-from-the-markdown-editor-gutter" target="_blank" rel="noopener noreferrer" aria-describedby="link-behavior">
+                      <span class="feature__emoji" aria-hidden="true">＋</span>
+                      <span class="feature__copy"><span class="feature__title">Markdown gutter insert</span><span class="feature__detail">Insert tables, code or diagrams</span></span>
+                    </a>
+                  </li>
+                  <li style="--x: 43%; --y: 31%">
+                    <a class="feature" href="https://code.visualstudio.com/updates/v1_150#_add-debug-session-context-to-chat" target="_blank" rel="noopener noreferrer" aria-describedby="link-behavior">
+                      <span class="feature__emoji" aria-hidden="true">🐛</span>
+                      <span class="feature__copy"><span class="feature__title">Attach debug session</span><span class="feature__detail">Share runtime details with chat</span></span>
+                    </a>
+                  </li>
+                  <li style="--x: 77%; --y: 32%">
+                    <a class="feature" href="https://code.visualstudio.com/updates/v1_150#_multi-root-workspace-support-experimental" target="_blank" rel="noopener noreferrer" aria-describedby="link-behavior">
+                      <span class="feature__emoji" aria-hidden="true">📁</span>
+                      <span class="feature__copy"><span class="feature__title">Multi-root workspaces</span><span class="feature__detail">Work across folders and repos</span><span class="feature__status">Experimental</span></span>
+                    </a>
+                  </li>
+                  <li style="--x: 15%; --y: 44%">
+                    <a class="feature" href="https://code.visualstudio.com/updates/v1_150#_cards-in-the-multi-diff-editor" target="_blank" rel="noopener noreferrer" aria-describedby="link-behavior">
+                      <span class="feature__emoji" aria-hidden="true">🗃️</span>
+                      <span class="feature__copy"><span class="feature__title">Cards in multi-diff editor</span><span class="feature__detail">Review changes by file</span></span>
+                    </a>
+                  </li>
+                  <li style="--x: 43%; --y: 49%">
+                    <a class="feature" href="https://code.visualstudio.com/updates/v1_150#_resume-agent-sessions-after-vs-code-restarts" target="_blank" rel="noopener noreferrer" aria-describedby="link-behavior">
+                      <span class="feature__emoji" aria-hidden="true">🔄</span>
+                      <span class="feature__copy"><span class="feature__title">Resume agents</span><span class="feature__detail">Keep agents running after restart</span></span>
+                    </a>
+                  </li>
+                  <li style="--x: 76%; --y: 50%">
+                    <a class="feature" href="https://code.visualstudio.com/updates/v1_151#_image-generation-in-copilot-is-generally-available" target="_blank" rel="noopener noreferrer" aria-describedby="link-behavior">
+                      <span class="feature__emoji" aria-hidden="true">🖼️</span>
+                      <span class="feature__copy"><span class="feature__title">Image generation GA</span><span class="feature__detail">Create and edit images in chat</span></span>
+                    </a>
+                  </li>
+                  <li style="--x: 13%; --y: 62%">
+                    <a class="feature" href="https://code.visualstudio.com/updates/v1_150#_inbox-priorities-preview" target="_blank" rel="noopener noreferrer" aria-describedby="link-behavior">
+                      <span class="feature__emoji" aria-hidden="true">⭐</span>
+                      <span class="feature__copy"><span class="feature__title">AI Inbox priorities</span><span class="feature__detail">Highlight sessions you care about</span><span class="feature__status">Preview</span></span>
+                    </a>
+                  </li>
+                  <li style="--x: 38%; --y: 71%">
+                    <a class="feature" href="https://code.visualstudio.com/updates/v1_151#_agent-assisted-testing-in-the-editor" target="_blank" rel="noopener noreferrer" aria-describedby="link-behavior">
+                      <span class="feature__emoji" aria-hidden="true">🧪</span>
+                      <span class="feature__copy"><span class="feature__title">Agent-assisted testing</span><span class="feature__detail">Diagnose failures and rerun tests</span></span>
+                    </a>
+                  </li>
+                  <li style="--x: 61%; --y: 72%">
+                    <a class="feature" href="https://code.visualstudio.com/updates/v1_150#_use-your-own-model-keys-on-remote-agent-hosts-experimental" target="_blank" rel="noopener noreferrer" aria-describedby="link-behavior">
+                      <span class="feature__emoji" aria-hidden="true">🔑</span>
+                      <span class="feature__copy"><span class="feature__title">BYOK model keys</span><span class="feature__detail">Use your model keys remotely</span><span class="feature__status">Experimental</span></span>
+                    </a>
+                  </li>
+                  <li style="--x: 85%; --y: 72%">
+                    <a class="feature" href="https://code.visualstudio.com/updates/v1_151#_automations-on-github-environments-preview" target="_blank" rel="noopener noreferrer" aria-describedby="link-behavior">
+                      <span class="feature__emoji" aria-hidden="true">⏰</span>
+                      <span class="feature__copy"><span class="feature__title">GitHub Environment automations</span><span class="feature__detail">Manage recurring tasks remotely</span><span class="feature__status">Preview</span></span>
+                    </a>
+                  </li>
+                  <li style="--x: 14%; --y: 80%">
+                    <a class="feature" href="https://code.visualstudio.com/updates/v1_150#_identify-sessions-that-need-follow-up-preview" target="_blank" rel="noopener noreferrer" aria-describedby="link-behavior">
+                      <span class="feature__emoji" aria-hidden="true">💬</span>
+                      <span class="feature__copy"><span class="feature__title">Flag sessions needing reply</span><span class="feature__detail">Spot agent questions to answer</span><span class="feature__status">Preview</span></span>
+                    </a>
+                  </li>
+                  <li style="--x: 21%; --y: 95%">
+                    <a class="feature" href="https://code.visualstudio.com/updates/v1_151#_open-links-to-the-side-or-in-a-modal-editor" target="_blank" rel="noopener noreferrer" aria-describedby="link-behavior">
+                      <span class="feature__emoji" aria-hidden="true">🔗</span>
+                      <span class="feature__copy"><span class="feature__title">Alt+click &amp; modal file links</span><span class="feature__detail">Open links in a side or modal view</span></span>
+                    </a>
+                  </li>
+                  <li style="--x: 54%; --y: 93%">
+                    <a class="feature" href="https://code.visualstudio.com/updates/v1_151#_custom-agent-handoffs-in-the-agent-host-experimental" target="_blank" rel="noopener noreferrer" aria-describedby="link-behavior">
+                      <span class="feature__emoji" aria-hidden="true">🔀</span>
+                      <span class="feature__copy"><span class="feature__title">Custom agent handoffs</span><span class="feature__detail">Pass work to another agent</span><span class="feature__status">Experimental</span></span>
+                    </a>
+                  </li>
+                  <li style="--x: 84%; --y: 93%">
+                    <a class="feature" href="https://code.visualstudio.com/updates/v1_151#_run-dev-containers-with-apple-container-experimental" target="_blank" rel="noopener noreferrer" aria-describedby="link-behavior">
+                      <span class="feature__emoji" aria-hidden="true">🍎</span>
+                      <span class="feature__copy"><span class="feature__title">Apple container</span><span class="feature__detail">Run containers without Docker</span><span class="feature__status">Experimental</span></span>
+                    </a>
+                  </li>
+                </ul>
+              </section>
+
+              <section class="release-column release-column--big-quiet" aria-labelledby="big-quiet">
+                <h3 id="big-quiet">Big and quiet</h3>
+                <ul class="features">
+                  <li style="--x: 13%; --y: 12%">
+                    <a class="feature" href="https://code.visualstudio.com/updates/v1_150#_repair-missing-sandbox-dependencies-on-linux-agent-hosts" target="_blank" rel="noopener noreferrer" aria-describedby="link-behavior">
+                      <span class="feature__emoji" aria-hidden="true">🔧</span>
+                      <span class="feature__copy"><span class="feature__title">One-click Linux repair</span><span class="feature__detail">Fix missing sandbox dependencies</span></span>
+                    </a>
+                  </li>
+                  <li style="--x: 43%; --y: 13%">
+                    <a class="feature" href="https://code.visualstudio.com/updates/v1_150#_model-routers-on-remote-agent-hosts-experimental" target="_blank" rel="noopener noreferrer" aria-describedby="link-behavior">
+                      <span class="feature__emoji" aria-hidden="true">🧭</span>
+                      <span class="feature__copy"><span class="feature__title">Model routers</span><span class="feature__detail">Use your routers on remote hosts</span><span class="feature__status">Experimental</span></span>
+                    </a>
+                  </li>
+                  <li style="--x: 76%; --y: 13%">
+                    <a class="feature" href="https://code.visualstudio.com/updates/v1_151#_rust-based-webassembly-diff-algorithm-enabled-by-default" target="_blank" rel="noopener noreferrer" aria-describedby="link-behavior">
+                      <span class="feature__emoji" aria-hidden="true">🦀</span>
+                      <span class="feature__copy"><span class="feature__title">Rust/Wasm diff by default</span><span class="feature__detail">Compare large diffs faster</span></span>
+                    </a>
+                  </li>
+                  <li style="--x: 15%; --y: 36%">
+                    <a class="feature" href="https://code.visualstudio.com/updates/v1_150#_sandbox-profiles-for-remote-environments" target="_blank" rel="noopener noreferrer" aria-describedby="link-behavior">
+                      <span class="feature__emoji" aria-hidden="true">🛡️</span>
+                      <span class="feature__copy"><span class="feature__title">Sandbox profiles</span><span class="feature__detail">Reuse sandbox settings remotely</span></span>
+                    </a>
+                  </li>
+                  <li style="--x: 55%; --y: 42%">
+                    <a class="feature" href="https://code.visualstudio.com/updates/v1_151#_debugger-performance-improvements" target="_blank" rel="noopener noreferrer" aria-describedby="link-behavior">
+                      <span class="feature__emoji" aria-hidden="true">⚡</span>
+                      <span class="feature__copy"><span class="feature__title">45% less startup overhead</span><span class="feature__detail">Lower JavaScript debugger overhead</span></span>
+                    </a>
+                  </li>
+                  <li style="--x: 83%; --y: 61%">
+                    <a class="feature" href="https://code.visualstudio.com/updates/v1_151#_programmatic-tool-calling-preview" target="_blank" rel="noopener noreferrer" aria-describedby="link-behavior">
+                      <span class="feature__emoji" aria-hidden="true">🧠</span>
+                      <span class="feature__copy"><span class="feature__title">Programmatic tool calling</span><span class="feature__detail">Run several tools in one step</span><span class="feature__status">Preview</span></span>
+                    </a>
+                  </li>
+                  <li style="--x: 15%; --y: 63%">
+                    <a class="feature" href="https://code.visualstudio.com/updates/v1_152#_december-15-2026:~:text=Extend%20the%20default%20Dev%20Container%20idle%20timeout" target="_blank" rel="noopener noreferrer" aria-describedby="link-behavior">
+                      <span class="feature__emoji" aria-hidden="true">🐳</span>
+                      <span class="feature__copy"><span class="feature__title">15-min Dev Container timeout</span><span class="feature__detail">Restart idle containers on demand</span><span class="feature__status">Insiders</span></span>
+                    </a>
+                  </li>
+                  <li style="--x: 49%; --y: 68%">
+                    <a class="feature" href="https://code.visualstudio.com/updates/v1_150#_support-for-sha-256-repositories" target="_blank" rel="noopener noreferrer" aria-describedby="link-behavior">
+                      <span class="feature__emoji" aria-hidden="true">🔐</span>
+                      <span class="feature__copy"><span class="feature__title">SHA-256 Git repos</span><span class="feature__detail">Work with SHA-256 commit hashes</span></span>
+                    </a>
+                  </li>
+                  <li style="--x: 22%; --y: 91%">
+                    <a class="feature" href="https://code.visualstudio.com/updates/v1_151#_support-for-in-browser-remote-debugging" target="_blank" rel="noopener noreferrer" aria-describedby="link-behavior">
+                      <span class="feature__emoji" aria-hidden="true">🔌</span>
+                      <span class="feature__copy"><span class="feature__title">In-browser remote debugging</span><span class="feature__detail">Attach to Edge or Chrome directly</span></span>
+                    </a>
+                  </li>
+                  <li style="--x: 78%; --y: 93%">
+                    <a class="feature" href="https://code.visualstudio.com/updates/v1_151#_run-scheduled-automations-with-no-connected-clients-preview" target="_blank" rel="noopener noreferrer" aria-describedby="link-behavior">
+                      <span class="feature__emoji" aria-hidden="true">🌙</span>
+                      <span class="feature__copy"><span class="feature__title">Background automations</span><span class="feature__detail">Run scheduled tasks without a client</span><span class="feature__status">Preview</span></span>
+                    </a>
+                  </li>
+                </ul>
+              </section>
+
+              <section class="release-column release-column--small-loud" aria-labelledby="small-loud">
+                <h3 id="small-loud">Small and loud</h3>
+                <ul class="features">
+                  <li style="--x: 48%; --y: 10%">
+                    <a class="feature" href="https://code.visualstudio.com/updates/v1_150#_modern-file-icons-in-color" target="_blank" rel="noopener noreferrer" aria-describedby="link-behavior">
+                      <span class="feature__emoji" aria-hidden="true">🎨</span>
+                      <span class="feature__copy"><span class="feature__title">Modern file icons in color</span><span class="feature__detail">Add color to Modern file icons</span></span>
+                    </a>
+                  </li>
+                  <li style="--x: 52%; --y: 27%">
+                    <a class="feature" href="https://code.visualstudio.com/updates/v1_150#_find-icons-by-meaning" target="_blank" rel="noopener noreferrer" aria-describedby="link-behavior">
+                      <span class="feature__emoji" aria-hidden="true">🔎</span>
+                      <span class="feature__copy"><span class="feature__title">Find icons by meaning</span><span class="feature__detail">Find icons by name or meaning</span></span>
+                    </a>
+                  </li>
+                  <li style="--x: 48%; --y: 44%">
+                    <a class="feature" href="https://code.visualstudio.com/updates/v1_150#_actions-for-new-untitled-files" target="_blank" rel="noopener noreferrer" aria-describedby="link-behavior">
+                      <span class="feature__emoji" aria-hidden="true">✨</span>
+                      <span class="feature__copy"><span class="feature__title">Untitled file action hints</span><span class="feature__detail">Choose an action in a new file</span></span>
+                    </a>
+                  </li>
+                  <li style="--x: 51%; --y: 61%">
+                    <a class="feature" href="https://code.visualstudio.com/updates/v1_151#_mark-all-quick-chats-as-done" target="_blank" rel="noopener noreferrer" aria-describedby="link-behavior">
+                      <span class="feature__emoji" aria-hidden="true">🧹</span>
+                      <span class="feature__copy"><span class="feature__title">Mark all quick chats done</span><span class="feature__detail">Clear all quick chats at once</span></span>
+                    </a>
+                  </li>
+                  <li style="--x: 48%; --y: 78%">
+                    <a class="feature" href="https://code.visualstudio.com/updates/v1_150#_inbox-category-tabs-experimental" target="_blank" rel="noopener noreferrer" aria-describedby="link-behavior">
+                      <span class="feature__emoji" aria-hidden="true">🗂️</span>
+                      <span class="feature__copy"><span class="feature__title">Inbox category tabs</span><span class="feature__detail">Switch Inbox views with tabs</span><span class="feature__status">Experimental</span></span>
+                    </a>
+                  </li>
+                  <li style="--x: 50%; --y: 92%">
+                    <a class="feature" href="https://code.visualstudio.com/updates/v1_150#_mark-inbox-sessions-as-high-priority-experimental" target="_blank" rel="noopener noreferrer" aria-describedby="link-behavior">
+                      <span class="feature__emoji" aria-hidden="true">🚩</span>
+                      <span class="feature__copy"><span class="feature__title">Flag high-priority sessions</span><span class="feature__detail">Keep important sessions visible</span><span class="feature__status">Experimental</span></span>
+                    </a>
+                  </li>
+                </ul>
+              </section>
+
+              <section class="release-column release-column--small-quiet" aria-labelledby="small-quiet">
+                <h3 id="small-quiet">Small and quiet</h3>
+                <ul class="features">
+                  <li style="--x: 50%; --y: 12%">
+                    <a class="feature" href="https://code.visualstudio.com/updates/v1_150#_thank-you:~:text=Inbox%20mode%3A%20use%20a%20date%20and%20time%20picker%20for%20custom%20Snooze" target="_blank" rel="noopener noreferrer" aria-describedby="link-behavior">
+                      <span class="feature__emoji" aria-hidden="true">📅</span>
+                      <span class="feature__copy"><span class="feature__title">Date/time picker for Snooze</span><span class="feature__detail">Choose when a session returns</span></span>
+                    </a>
+                  </li>
+                  <li style="--x: 49%; --y: 34%">
+                    <a class="feature" href="https://code.visualstudio.com/updates/v1_152#_december-11-2026:~:text=Add%20a%20Clear%20Condition%20action" target="_blank" rel="noopener noreferrer" aria-describedby="link-behavior">
+                      <span class="feature__emoji" aria-hidden="true">🔴</span>
+                      <span class="feature__copy"><span class="feature__title">Clear breakpoint condition</span><span class="feature__detail">Clear conditions, not log messages</span><span class="feature__status">Insiders</span></span>
+                    </a>
+                  </li>
+                  <li style="--x: 50%; --y: 55%">
+                    <a class="feature" href="https://code.visualstudio.com/updates/v1_152#_december-14-2026:~:text=Add%20support%20for%20tinting%20monochrome%20SVG" target="_blank" rel="noopener noreferrer" aria-describedby="link-behavior">
+                      <span class="feature__emoji" aria-hidden="true">🖌️</span>
+                      <span class="feature__copy"><span class="feature__title">Theme-tinted SVG icons</span><span class="feature__detail">Match extension icons to your theme</span><span class="feature__status">Insiders</span></span>
+                    </a>
+                  </li>
+                  <li style="--x: 50%; --y: 77%">
+                    <a class="feature" href="https://code.visualstudio.com/updates/v1_152#_december-14-2026:~:text=Add%20the%20panel.foreground%20theme%20color" target="_blank" rel="noopener noreferrer" aria-describedby="link-behavior">
+                      <span class="feature__emoji" aria-hidden="true">🎛️</span>
+                      <span class="feature__copy"><span class="feature__title">Panel text color</span><span class="feature__detail">Customize panel text independently</span><span class="feature__status">Insiders</span></span>
+                    </a>
+                  </li>
+                  <li style="--x: 50%; --y: 94%">
+                    <a class="feature" href="https://code.visualstudio.com/updates/v1_150#_finalized-workspaceisagentmanaged" target="_blank" rel="noopener noreferrer" aria-describedby="link-behavior">
+                      <span class="feature__emoji" aria-hidden="true">🧩</span>
+                      <span class="feature__copy"><span class="feature__title">Agent-managed workspace API</span><span class="feature__detail">Extensions can detect agent workspaces</span></span>
+                    </a>
+                  </li>
+                </ul>
+              </section>
+            </div>
+          </section>
+        </div>
+
+        <section class="sources" aria-labelledby="sources-heading">
+          <div>
+            <h2 id="sources-heading">Straight from the release notes.</h2>
+            <p>Stable, Preview, Experimental, and Insiders updates, as of December 15. Availability and setup details are in each feature’s notes.</p>
+          </div>
+          <ul class="release-links" aria-label="Official release notes">
+            <li><a href="https://code.visualstudio.com/updates/v1_149" target="_blank" rel="noopener noreferrer" aria-describedby="link-behavior">1.149 <span aria-hidden="true">↗</span></a></li>
+            <li><a href="https://code.visualstudio.com/updates/v1_150" target="_blank" rel="noopener noreferrer" aria-describedby="link-behavior">1.150 <span aria-hidden="true">↗</span></a></li>
+            <li><a href="https://code.visualstudio.com/updates/v1_151" target="_blank" rel="noopener noreferrer" aria-describedby="link-behavior">1.151 <span aria-hidden="true">↗</span></a></li>
+            <li><a href="https://code.visualstudio.com/updates/v1_152" target="_blank" rel="noopener noreferrer" aria-describedby="link-behavior">Insiders <span aria-hidden="true">↗</span></a></li>
+          </ul>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <p>A community-made roundup of what’s new in VS Code. Not an official Microsoft website.</p>
+        <a href="https://github.com/cyz/vscode-ships" target="_blank" rel="noopener noreferrer">View on GitHub <span class="sr-only">(opens in a new tab)</span><span aria-hidden="true">↗</span></a>
+      </footer>
+    </div>
+  </body>
+</html>
