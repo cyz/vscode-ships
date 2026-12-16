@@ -113,6 +113,12 @@ h1 {
   margin-inline: 8px;
 }
 
+.feature-instruction {
+  margin: 0 0 24px;
+  color: var(--cp-text-soft);
+  font-size: 0.875rem;
+}
+
 .release-layout,
 .feature-columns {
   display: grid;

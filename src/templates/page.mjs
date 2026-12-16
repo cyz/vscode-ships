@@ -29,6 +29,7 @@ ${renderMasthead(release)}
 
       <main>
         <p class="sr-only" id="link-behavior">Feature links open the official release notes in a new tab.</p>
+        <p class="feature-instruction">Click a feature to see more details.</p>
 
         <div class="release-layout">
 ${renderStats(release.shipped)}
