@@ -236,6 +236,12 @@ h1 {
   font-weight: 600;
 }
 
+.feature__status--insiders {
+  border-color: var(--cp-insiders);
+  color: #ffffff;
+  background-color: var(--cp-insiders);
+}
+
 .stats {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

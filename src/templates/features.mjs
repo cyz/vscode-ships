@@ -3,7 +3,8 @@ import { code, escapeHtml } from './html.mjs';
 function renderFeature(feature) {
   const title = `${code(feature.title, feature.titleCode)}${feature.titleSuffix ? escapeHtml(feature.titleSuffix) : ''}`;
   const detail = `<span class="feature__detail">${code(feature.detail, feature.detailCode)}</span>`;
-  const status = feature.status ? `<span class="feature__status">${escapeHtml(feature.status)}</span>` : '';
+  const statusClass = feature.status === 'Insiders' ? ' feature__status--insiders' : '';
+  const status = feature.status ? `<span class="feature__status${statusClass}">${escapeHtml(feature.status)}</span>` : '';
   const [x, y] = feature.position;
   return `                  <li style="--x: ${x}%; --y: ${y}%">
                     <a class="feature" href="${escapeHtml(feature.href)}" target="_blank" rel="noopener noreferrer" aria-describedby="link-behavior">

@@ -15,6 +15,7 @@
   --cp-accent-soft: rgba(177, 31, 75, 0.08);
   --cp-accent-fg: #ffffff;
   --cp-success: #16a34a;
+  --cp-insiders: #087f65;
   --cp-danger: #dc2626;
   --cp-warning: #f59e0b;
   --cp-link: #0078d4;
@@ -42,6 +43,7 @@ html[data-theme="dark"] {
   --cp-accent-soft: rgba(253, 142, 161, 0.14);
   --cp-accent-fg: #1a1a1a;
   --cp-success: #4ade80;
+  --cp-insiders: #087f65;
   --cp-danger: #f87171;
   --cp-warning: #fbbf24;
   --cp-link: #4da6ff;
@@ -297,6 +299,12 @@ h1 {
   color: var(--cp-text-soft);
   font-size: 0.625rem;
   font-weight: 600;
+}
+
+.feature__status--insiders {
+  border-color: var(--cp-insiders);
+  color: #ffffff;
+  background-color: var(--cp-insiders);
 }
 
 .stats {
