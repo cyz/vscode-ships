@@ -22,16 +22,29 @@ ${category.features.map(renderFeature).join('\n')}
               </section>`;
 }
 
-// Loud updates first, then quiet ones, each pairing the big and small groups.
-const categoryOrder = ['big-loud', 'small-loud', 'big-quiet', 'small-quiet'];
+function renderGroup(group, categories) {
+  const sections = group.categories.map(id => {
+    const category = categories.find(candidate => candidate.id === id);
+    if (!category) throw new Error(`Missing release category: ${id}`);
+    return renderCategory(category);
+  });
+  return `            <div class="release-group release-group--${group.id}">
+${sections.join('\n\n')}
+            </div>`;
+}
+
+// Loud updates first, then quiet ones; each group stacks its big and small sections.
+const groups = [
+  { id: 'loud', categories: ['big-loud', 'small-loud'] },
+  { id: 'quiet', categories: ['big-quiet', 'small-quiet'] },
+];
 
 export function renderFeatures(categories) {
-  const ordered = [...categories].sort((a, b) => categoryOrder.indexOf(a.id) - categoryOrder.indexOf(b.id));
   return `          <section class="release-region" aria-labelledby="updates-heading" aria-describedby="updates-description">
             <h2 class="sr-only" id="updates-heading">December updates</h2>
             <p class="sr-only" id="updates-description">Features are grouped by size of change and how noticeable they are. These editorial categories are not a measured ranking.</p>
             <div class="feature-columns" id="release-features" tabindex="-1">
-${ordered.map(renderCategory).join('\n\n')}
+${groups.map(group => renderGroup(group, categories)).join('\n\n')}
             </div>
           </section>`;
 }

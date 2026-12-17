@@ -1,10 +1,39 @@
 @media (min-width: 40rem) {
-  .feature-columns {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
   .stats {
     grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .features {
+    display: block;
+    column-count: 2;
+    column-gap: 16px;
+  }
+
+  .features li {
+    break-inside: avoid;
+    margin-bottom: 12px;
+  }
+
+  /* The status badge shares the title line when it fits, saving a row per item. */
+  .feature__copy {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: 8px;
+  }
+
+  .feature__title {
+    order: 0;
+  }
+
+  .feature__status {
+    order: 1;
+    margin: 0;
+  }
+
+  .feature__detail {
+    order: 2;
+    flex: 0 0 100%;
   }
 }
 
@@ -70,9 +99,9 @@
     margin: 0;
   }
 
-  .feature-columns {
-    grid-template-columns: 3fr 1fr;
-    gap: 16px 32px;
+  .feature-columns,
+  .release-group {
+    gap: 16px;
   }
 
   .release-column {
@@ -84,13 +113,7 @@
     font-size: 1.25rem;
   }
 
-  .features {
-    display: block;
-    column-gap: 16px;
-  }
-
   .features li {
-    break-inside: avoid;
     margin-bottom: clamp(4px, 1.2vh, 14px);
   }
 
@@ -107,15 +130,6 @@
 
   .feature__detail {
     margin-top: 2px;
-  }
-
-  .feature__status {
-    margin-top: 4px;
-  }
-
-  .release-column--big-loud .features,
-  .release-column--big-quiet .features {
-    column-count: 3;
   }
 
   .sources {
@@ -151,25 +165,17 @@
   }
 }
 
-/* Wide desktop: all four groups sit side by side, each inner column the same width. */
-@media (min-width: 90rem) {
+/* Wide desktop: the loud and quiet groups sit side by side, each section in two columns. */
+@media (min-width: 80rem) {
   .stats {
     grid-template-columns: repeat(8, minmax(0, 1fr));
     gap: 8px 12px;
   }
 
   .feature-columns {
-    grid-template-columns: 3fr 1fr 2fr 1fr;
-    gap: 0 24px;
-  }
-
-  .release-column--big-loud .features {
-    column-gap: 12px;
-  }
-
-  .release-column--big-quiet .features {
-    column-count: 2;
-    column-gap: 12px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px;
+    align-items: start;
   }
 }
 
@@ -221,8 +227,6 @@
   .theme-toggle { display: none; }
   .page { padding: 0; }
   .release-layout { display: block; }
-  .feature-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .features { display: grid; }
   .feature { break-inside: avoid; }
   .shipped { display: block; margin-bottom: 32px; }
 }

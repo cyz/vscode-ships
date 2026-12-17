@@ -8,9 +8,10 @@ Each feature links to the official release notes so you can explore the details.
 The site is static and has no runtime dependencies.
 
 The layout is responsive and uses regular, readable text at every size. On
-desktop windows (1440 CSS pixels and wider) the four groups sit side by side
-and fit on a single screen at 1080p and larger. Narrower windows use fewer
-columns and scroll vertically, down to a single column on phones.
+desktop windows (1280 CSS pixels and wider) the loud and quiet groups sit side
+by side, each with its Big and Small sections listed in two columns. Narrower
+windows stack the groups and keep two columns down to tablet widths, then a
+single column on phones.
 
 The highlighted **Explore the releases** tip explains how to open feature details.
 A subtle moon icon at the top right toggles **Dark mode**, with a dark palette
