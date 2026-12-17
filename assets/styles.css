@@ -1,5 +1,6 @@
 /* Generated from src/styles; run npm run build. */
 :root {
+  --u: 1vw;
   color-scheme: light;
   --cp-bg: #f7f4ef;
   --cp-bg-elevated: #fcfbf8;
@@ -122,69 +123,27 @@ code {
 .page {
   max-width: 2000px;
   margin-inline: auto;
-  padding: clamp(20px, 3vw, 64px);
+  padding: clamp(20px, calc(var(--u) * 3), 64px);
 }
 
 .view-controls:not([hidden]) {
-  position: sticky;
-  top: 0;
-  z-index: 5;
   display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 16px;
-  min-height: 61px;
-  padding: 8px;
-  background: var(--cp-bg);
-  border-bottom: 1px solid var(--cp-border);
-}
-
-.zoom-controls:not([hidden]) {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.view-controls button {
-  min-width: 44px;
-  min-height: 44px;
+  justify-content: flex-end;
   padding: 4px 12px;
-  border: 1px solid var(--cp-border);
-  border-radius: 0.625rem;
-  background: var(--cp-surface);
-  color: var(--cp-text);
-  font: inherit;
-  cursor: pointer;
-}
-
-.view-controls button:hover,
-.zoom-controls button[aria-pressed="true"] {
-  border-color: var(--cp-accent);
-  background: var(--cp-accent-soft);
-}
-
-.zoom-controls button:disabled {
-  color: var(--cp-text-muted);
-  cursor: default;
-}
-
-.zoom-controls output {
-  min-width: 5ch;
-  text-align: center;
-  font-variant-numeric: tabular-nums;
 }
 
 .view-controls .theme-toggle {
-  position: absolute;
-  right: 12px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   width: 44px;
+  min-height: 44px;
   padding: 0;
-  border-color: transparent;
+  border: 1px solid transparent;
+  border-radius: 0.625rem;
   background: none;
   color: var(--cp-text-muted);
+  cursor: pointer;
 }
 
 .view-controls .theme-toggle:hover {
@@ -209,14 +168,14 @@ code {
 }
 
 .brand-mark {
-  width: clamp(40px, 4vw, 72px);
+  width: clamp(40px, calc(var(--u) * 4), 72px);
   height: auto;
   flex: none;
 }
 
 h1 {
   margin: 0;
-  font-size: clamp(1.75rem, 2.4vw, 3rem);
+  font-size: clamp(1.75rem, calc(var(--u) * 2.4), 3rem);
   font-weight: 650;
   letter-spacing: -0.045em;
   line-height: 1.16;
@@ -270,10 +229,6 @@ h1 {
   display: block;
   margin-bottom: 4px;
   font-weight: 650;
-}
-
-.feature-instruction__zoom {
-  display: none;
 }
 
 .release-layout,
@@ -525,14 +480,15 @@ h1 {
 }
 
 @media (min-width: 64rem) {
-  .feature-instruction__zoom {
-    display: inline;
+  /* Sizes are fixed design units so the page keeps one height at any width. */
+  .zoom-enabled {
+    --u: 14.4px;
+    overflow: hidden;
   }
 
   .zoom-enabled .page-viewport {
     position: relative;
     overflow: clip;
-    margin-inline: auto;
   }
 
   .zoom-enabled .page {
@@ -546,6 +502,10 @@ h1 {
     transform-origin: top left;
   }
 
+  .zoom-enabled .release-layout {
+    grid-template-columns: minmax(0, 1fr) 14rem;
+  }
+
   .masthead {
     padding-bottom: 32px;
   }
@@ -553,7 +513,7 @@ h1 {
   .release-layout {
     grid-template-columns: minmax(0, 1fr) minmax(12rem, 0.19fr);
     grid-template-areas: "features shipped";
-    gap: clamp(24px, 3vw, 60px);
+    gap: clamp(24px, calc(var(--u) * 3), 60px);
   }
 
   .release-region {
@@ -566,7 +526,7 @@ h1 {
     grid-template-rows: 61% 39%;
     grid-template-areas: "small-loud big-loud" "small-quiet big-quiet";
     gap: 0;
-    height: clamp(1000px, 75vw, 1450px);
+    height: clamp(1000px, calc(var(--u) * 75), 1450px);
   }
 
   .chart-axes {
@@ -647,7 +607,7 @@ h1 {
   .chart-label {
     position: absolute;
     color: var(--cp-text-soft);
-    font-size: clamp(0.75rem, 0.95vw, 1rem);
+    font-size: clamp(0.75rem, calc(var(--u) * 0.95), 1rem);
     white-space: nowrap;
   }
 
@@ -656,7 +616,7 @@ h1 {
     left: 50%;
     transform: translateX(-50%);
     color: var(--cp-text);
-    font-size: clamp(1rem, 1.3vw, 1.5rem);
+    font-size: clamp(1rem, calc(var(--u) * 1.3), 1.5rem);
     font-weight: 700;
   }
 
@@ -666,7 +626,7 @@ h1 {
   .chart-label--tiny,
   .chart-label--huge {
     top: calc(61% - 1.75em);
-    font-size: clamp(0.9rem, 1.15vw, 1.25rem);
+    font-size: clamp(0.9rem, calc(var(--u) * 1.15), 1.25rem);
     font-weight: 700;
   }
 
@@ -697,7 +657,7 @@ h1 {
     z-index: 1;
     margin: 0;
     color: var(--cp-text-soft);
-    font-size: clamp(0.75rem, 0.95vw, 1rem);
+    font-size: clamp(0.75rem, calc(var(--u) * 0.95), 1rem);
     font-weight: 400;
     letter-spacing: 0;
   }
@@ -745,7 +705,7 @@ h1 {
 
   .feature__emoji {
     width: auto;
-    font-size: clamp(1.25rem, 1.55vw, 1.8rem);
+    font-size: clamp(1.25rem, calc(var(--u) * 1.55), 1.8rem);
   }
 
   .feature__copy {
@@ -753,13 +713,13 @@ h1 {
   }
 
   .feature__title {
-    font-size: clamp(0.8125rem, 1vw, 1.125rem);
+    font-size: clamp(0.8125rem, calc(var(--u) * 1), 1.125rem);
     line-height: 1.22;
   }
 
   .feature__detail {
     margin-top: 2px;
-    font-size: clamp(0.6875rem, 0.85vw, 0.9375rem);
+    font-size: clamp(0.6875rem, calc(var(--u) * 0.85), 0.9375rem);
     line-height: 1.2;
   }
 
@@ -808,7 +768,7 @@ h1 {
 
   .shipped h2 {
     margin-bottom: 20px;
-    font-size: clamp(1.25rem, 1.55vw, 1.75rem);
+    font-size: clamp(1.25rem, calc(var(--u) * 1.55), 1.75rem);
     white-space: nowrap;
   }
 
@@ -838,7 +798,7 @@ h1 {
     position: static;
     grid-column: 1;
     grid-row: 1;
-    font-size: clamp(1.25rem, 1.55vw, 1.8rem);
+    font-size: clamp(1.25rem, calc(var(--u) * 1.55), 1.8rem);
   }
 
   .stat__label {
@@ -851,7 +811,7 @@ h1 {
     grid-column: 2;
     grid-row: 1;
     margin: 0;
-    font-size: clamp(1.75rem, 2.2vw, 2.5rem);
+    font-size: clamp(1.75rem, calc(var(--u) * 2.2), 2.5rem);
   }
 
   .shipped__note {
@@ -905,7 +865,7 @@ h1 {
 
 @media print {
   .view-controls { display: none !important; }
-  .feature-instruction__zoom { display: none; }
+  .zoom-enabled { overflow: visible; --u: 1vw; }
   .zoom-enabled .page-viewport { width: auto !important; height: auto !important; overflow: visible; }
   .zoom-enabled .page { position: static; width: auto; transform: none; }
   .page { padding: 0; }

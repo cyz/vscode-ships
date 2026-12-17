@@ -55,69 +55,27 @@ code {
 .page {
   max-width: 2000px;
   margin-inline: auto;
-  padding: clamp(20px, 3vw, 64px);
+  padding: clamp(20px, calc(var(--u) * 3), 64px);
 }
 
 .view-controls:not([hidden]) {
-  position: sticky;
-  top: 0;
-  z-index: 5;
   display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 16px;
-  min-height: 61px;
-  padding: 8px;
-  background: var(--cp-bg);
-  border-bottom: 1px solid var(--cp-border);
-}
-
-.zoom-controls:not([hidden]) {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.view-controls button {
-  min-width: 44px;
-  min-height: 44px;
+  justify-content: flex-end;
   padding: 4px 12px;
-  border: 1px solid var(--cp-border);
-  border-radius: 0.625rem;
-  background: var(--cp-surface);
-  color: var(--cp-text);
-  font: inherit;
-  cursor: pointer;
-}
-
-.view-controls button:hover,
-.zoom-controls button[aria-pressed="true"] {
-  border-color: var(--cp-accent);
-  background: var(--cp-accent-soft);
-}
-
-.zoom-controls button:disabled {
-  color: var(--cp-text-muted);
-  cursor: default;
-}
-
-.zoom-controls output {
-  min-width: 5ch;
-  text-align: center;
-  font-variant-numeric: tabular-nums;
 }
 
 .view-controls .theme-toggle {
-  position: absolute;
-  right: 12px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   width: 44px;
+  min-height: 44px;
   padding: 0;
-  border-color: transparent;
+  border: 1px solid transparent;
+  border-radius: 0.625rem;
   background: none;
   color: var(--cp-text-muted);
+  cursor: pointer;
 }
 
 .view-controls .theme-toggle:hover {
@@ -142,14 +100,14 @@ code {
 }
 
 .brand-mark {
-  width: clamp(40px, 4vw, 72px);
+  width: clamp(40px, calc(var(--u) * 4), 72px);
   height: auto;
   flex: none;
 }
 
 h1 {
   margin: 0;
-  font-size: clamp(1.75rem, 2.4vw, 3rem);
+  font-size: clamp(1.75rem, calc(var(--u) * 2.4), 3rem);
   font-weight: 650;
   letter-spacing: -0.045em;
   line-height: 1.16;
@@ -203,10 +161,6 @@ h1 {
   display: block;
   margin-bottom: 4px;
   font-weight: 650;
-}
-
-.feature-instruction__zoom {
-  display: none;
 }
 
 .release-layout,

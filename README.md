@@ -7,14 +7,13 @@ Each feature links to the official release notes so you can explore the details.
 
 The site is static and has no runtime dependencies.
 
-On desktop windows (1024 CSS pixels and wider), the roundup fits the window
-automatically. Use the zoom buttons to inspect details and **Fit** to return to
-the overview. Zoomed content can be scrolled, and browser zoom remains available.
-Smaller windows keep the scrolling layout. Without JavaScript, the page remains
-available at its natural size.
+On desktop windows (1024 CSS pixels and wider), the roundup scales automatically
+to fit the window, with no controls needed, and re-fits when the window is
+resized. Browser zoom also re-fits it. Smaller windows keep the scrolling layout.
+Without JavaScript, the page remains available at its natural size.
 
-The highlighted **Explore the releases** tip explains how to open feature details
-and use desktop zoom. A subtle moon icon at the top right toggles **Dark mode** on desktop and mobile,
+The highlighted **Explore the releases** tip explains how to open feature details.
+A subtle moon icon at the top right toggles **Dark mode** on desktop and mobile,
 with a dark palette inspired by VS Code. The initial theme follows your system
 unless you have saved a choice; selections persist when browser storage is
 available. A `?clawpilotTheme=light` or `?clawpilotTheme=dark` URL parameter
