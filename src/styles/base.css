@@ -169,15 +169,8 @@ h1 {
 }
 
 .release-region,
-.release-group,
 .release-column {
   min-width: 0;
-}
-
-.release-group {
-  display: grid;
-  gap: 32px;
-  align-content: start;
 }
 
 .feature-columns {

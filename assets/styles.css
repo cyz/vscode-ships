@@ -236,15 +236,8 @@ h1 {
 }
 
 .release-region,
-.release-group,
 .release-column {
   min-width: 0;
-}
-
-.release-group {
-  display: grid;
-  gap: 32px;
-  align-content: start;
 }
 
 .feature-columns {
@@ -471,19 +464,12 @@ h1 {
 }
 
 @media (min-width: 40rem) {
+  .feature-columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .stats {
     grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-
-  .features {
-    display: block;
-    column-count: 2;
-    column-gap: 16px;
-  }
-
-  .features li {
-    break-inside: avoid;
-    margin-bottom: 12px;
   }
 
   /* The status badge shares the title line when it fits, saving a row per item. */
@@ -571,9 +557,10 @@ h1 {
     margin: 0;
   }
 
-  .feature-columns,
-  .release-group {
-    gap: 16px;
+  /* One grid keeps each row aligned: Big and Small sections start at the same point. */
+  .feature-columns {
+    grid-template-columns: 3fr 1fr;
+    gap: 16px 32px;
   }
 
   .release-column {
@@ -585,8 +572,19 @@ h1 {
     font-size: 1.25rem;
   }
 
+  .features {
+    display: block;
+    column-gap: 16px;
+  }
+
   .features li {
+    break-inside: avoid;
     margin-bottom: clamp(4px, 1.2vh, 14px);
+  }
+
+  .release-column--big-loud .features,
+  .release-column--big-quiet .features {
+    column-count: 3;
   }
 
   .feature {
@@ -637,17 +635,11 @@ h1 {
   }
 }
 
-/* Wide desktop: the loud and quiet groups sit side by side, each section in two columns. */
+/* Wide desktop: the shipped snapshot fits in a single row. */
 @media (min-width: 80rem) {
   .stats {
     grid-template-columns: repeat(8, minmax(0, 1fr));
     gap: 8px 12px;
-  }
-
-  .feature-columns {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 32px;
-    align-items: start;
   }
 }
 

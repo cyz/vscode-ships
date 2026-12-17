@@ -8,10 +8,10 @@ Each feature links to the official release notes so you can explore the details.
 The site is static and has no runtime dependencies.
 
 The layout is responsive and uses regular, readable text at every size. On
-desktop windows (1280 CSS pixels and wider) the loud and quiet groups sit side
-by side, each with its Big and Small sections listed in two columns. Narrower
-windows stack the groups and keep two columns down to tablet widths, then a
-single column on phones.
+desktop windows (1024 CSS pixels and wider) the four sections form a grid whose
+rows stay aligned: Big and loud with Small and loud on top, Big and quiet with
+Small and quiet below, each section starting at the same point as its neighbor.
+Tablets use two equal columns and phones a single column.
 
 The highlighted **Explore the releases** tip explains how to open feature details.
 A subtle moon icon at the top right toggles **Dark mode**, with a dark palette
