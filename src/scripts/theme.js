@@ -30,7 +30,7 @@
     if (preference === null) applyTheme();
   });
   document.addEventListener('DOMContentLoaded', () => {
-    document.querySelector('.view-controls').hidden = false;
+    document.querySelector('.theme-toggle').hidden = false;
     applyTheme();
     document.querySelector('.theme-toggle').addEventListener('click', () => {
       preference = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';

@@ -1,20 +1,20 @@
 # VS Code Ships
 
 VS Code Ships is a community-made visual roundup of Visual Studio Code updates.
-It organizes release highlights into four quadrants, Big and loud, Big and quiet,
-Small and loud, and Small and quiet, alongside a snapshot of shipped activity.
+It organizes release highlights into four groups, Big and loud, Small and loud,
+Big and quiet, and Small and quiet, alongside a snapshot of shipped activity.
 Each feature links to the official release notes so you can explore the details.
 
 The site is static and has no runtime dependencies.
 
-On desktop windows (1024 CSS pixels and wider), the roundup scales automatically
-to fit the window, with no controls needed, and re-fits when the window is
-resized. Browser zoom also re-fits it. Smaller windows keep the scrolling layout.
-Without JavaScript, the page remains available at its natural size.
+The layout is responsive and uses regular, readable text at every size. On
+desktop windows (1440 CSS pixels and wider) the four groups sit side by side
+and fit on a single screen at 1080p and larger. Narrower windows use fewer
+columns and scroll vertically, down to a single column on phones.
 
 The highlighted **Explore the releases** tip explains how to open feature details.
-A subtle moon icon at the top right toggles **Dark mode** on desktop and mobile,
-with a dark palette inspired by VS Code. The initial theme follows your system
+A subtle moon icon at the top right toggles **Dark mode**, with a dark palette
+inspired by VS Code. The initial theme follows your system
 unless you have saved a choice; selections persist when browser storage is
 available. A `?clawpilotTheme=light` or `?clawpilotTheme=dark` URL parameter
 overrides the initial theme.

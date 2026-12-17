@@ -27,14 +27,10 @@ async function styles() {
 
 async function main() {
   validateRelease(release);
-  const [viewportScript, themeScript] = await Promise.all([
-    read('src/scripts/viewport.js'),
-    read('src/scripts/theme.js'),
-  ]);
-  if (viewportScript === null) throw new Error('The viewport script is missing from src/scripts.');
+  const themeScript = await read('src/scripts/theme.js');
   if (themeScript === null) throw new Error('The theme script is missing from src/scripts.');
   const outputs = new Map([
-    ['index.html', renderPage(release, viewportScript, themeScript)],
+    ['index.html', renderPage(release, themeScript)],
     ['assets/styles.css', await styles()],
   ]);
   const stale = [];

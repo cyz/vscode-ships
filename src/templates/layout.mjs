@@ -9,7 +9,12 @@ export function renderMasthead(release) {
           </div>
         </div>
         <div class="masthead__meta">
-          ${externalLink('https://code.visualstudio.com/updates/', 'code.visualstudio.com')}
+          <div class="masthead__links">
+            ${externalLink('https://code.visualstudio.com/updates/', 'code.visualstudio.com')}
+            <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" hidden>
+              <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.5 13A8.5 8.5 0 0 1 11 3.5 8.5 8.5 0 1 0 20.5 13Z"/></svg>
+            </button>
+          </div>
           <p><time datetime="${escapeHtml(release.period.start.date)}">${escapeHtml(release.period.start.label)}</time> – <time datetime="${escapeHtml(release.period.end.date)}">${escapeHtml(release.period.end.label)}</time> <span aria-hidden="true">·</span> ${escapeHtml(release.versions)}</p>
         </div>
       </header>`;

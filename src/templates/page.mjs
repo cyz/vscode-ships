@@ -3,7 +3,7 @@ import { renderFeatures } from './features.mjs';
 import { renderFooter, renderMasthead, renderSources } from './layout.mjs';
 import { renderStats } from './stats.mjs';
 
-export function renderPage(release, viewportScript, themeScript) {
+export function renderPage(release, themeScript) {
   return `<!doctype html>
 <html lang="en">
   <head>
@@ -20,12 +20,6 @@ ${themeScript}
   </head>
   <body>
     <a class="skip-link" href="#release-features">Skip to the updates</a>
-    <div class="view-controls" hidden>
-      <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false">
-        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.5 13A8.5 8.5 0 0 1 11 3.5 8.5 8.5 0 1 0 20.5 13Z"/></svg>
-      </button>
-    </div>
-    <div class="page-viewport">
     <div class="page">
 ${renderMasthead(release)}
 
@@ -47,10 +41,6 @@ ${renderSources(release)}
 
 ${renderFooter()}
     </div>
-    </div>
-    <script>
-${viewportScript}
-    </script>
   </body>
 </html>
 `;
