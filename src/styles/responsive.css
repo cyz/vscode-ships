@@ -8,7 +8,28 @@
   }
 }
 
-@media (min-width: 80rem) {
+@media (min-width: 64rem) {
+  .feature-instruction__zoom {
+    display: inline;
+  }
+
+  .zoom-enabled .page-viewport {
+    position: relative;
+    overflow: clip;
+    margin-inline: auto;
+  }
+
+  .zoom-enabled .page {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: var(--page-width);
+    max-width: none;
+    margin: 0;
+    transform: scale(var(--page-scale));
+    transform-origin: top left;
+  }
+
   .masthead {
     padding-bottom: 32px;
   }
@@ -367,6 +388,10 @@
 }
 
 @media print {
+  .view-controls { display: none !important; }
+  .feature-instruction__zoom { display: none; }
+  .zoom-enabled .page-viewport { width: auto !important; height: auto !important; overflow: visible; }
+  .zoom-enabled .page { position: static; width: auto; transform: none; }
   .page { padding: 0; }
   .release-layout { display: block; }
   .feature-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); }

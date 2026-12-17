@@ -58,6 +58,73 @@ code {
   padding: clamp(20px, 3vw, 64px);
 }
 
+.view-controls:not([hidden]) {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  min-height: 61px;
+  padding: 8px;
+  background: var(--cp-bg);
+  border-bottom: 1px solid var(--cp-border);
+}
+
+.zoom-controls:not([hidden]) {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.view-controls button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 4px 12px;
+  border: 1px solid var(--cp-border);
+  border-radius: 0.625rem;
+  background: var(--cp-surface);
+  color: var(--cp-text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.view-controls button:hover,
+.zoom-controls button[aria-pressed="true"] {
+  border-color: var(--cp-accent);
+  background: var(--cp-accent-soft);
+}
+
+.zoom-controls button:disabled {
+  color: var(--cp-text-muted);
+  cursor: default;
+}
+
+.zoom-controls output {
+  min-width: 5ch;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.view-controls .theme-toggle {
+  position: absolute;
+  right: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  padding: 0;
+  border-color: transparent;
+  background: none;
+  color: var(--cp-text-muted);
+}
+
+.view-controls .theme-toggle:hover {
+  background: var(--cp-surface-soft);
+  color: var(--cp-text);
+}
+
 .masthead,
 .masthead__identity {
   display: flex;
@@ -114,9 +181,32 @@ h1 {
 }
 
 .feature-instruction {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
   margin: 0 0 24px;
-  color: var(--cp-text-soft);
-  font-size: 0.875rem;
+  padding: 16px 20px;
+  border: 1px solid var(--cp-border);
+  border-left: 3px solid var(--cp-link);
+  border-radius: 0.625rem;
+  background: var(--cp-info-bg);
+  color: var(--cp-text);
+  font-size: 1rem;
+}
+
+.feature-instruction__icon {
+  flex: none;
+  color: var(--cp-link);
+}
+
+.feature-instruction strong {
+  display: block;
+  margin-bottom: 4px;
+  font-weight: 650;
+}
+
+.feature-instruction__zoom {
+  display: none;
 }
 
 .release-layout,

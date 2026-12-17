@@ -19,6 +19,7 @@
   --cp-danger: #dc2626;
   --cp-warning: #f59e0b;
   --cp-link: #0078d4;
+  --cp-info-bg: #edf6ff;
   --cp-shadow: 0 18px 48px rgba(0, 0, 0, 0.12);
   --cp-overlay: rgba(255, 255, 255, 0.8);
   --cp-panel: rgba(255, 255, 255, 0.86);
@@ -29,24 +30,25 @@
 
 html[data-theme="dark"] {
   color-scheme: dark;
-  --cp-bg: #3d3b3a;
-  --cp-bg-elevated: #343231;
-  --cp-surface: #292929;
-  --cp-surface-soft: #2e2e2e;
-  --cp-border: #474747;
-  --cp-border-strong: #5f5f5f;
-  --cp-text: #dedede;
-  --cp-text-muted: #919191;
-  --cp-text-soft: #b0b0b0;
-  --cp-accent: #fd8ea1;
-  --cp-accent-hover: #fb7b91;
-  --cp-accent-soft: rgba(253, 142, 161, 0.14);
-  --cp-accent-fg: #1a1a1a;
+  --cp-bg: #1f1f1f;
+  --cp-bg-elevated: #181818;
+  --cp-surface: #252526;
+  --cp-surface-soft: #2a2d2e;
+  --cp-border: #454545;
+  --cp-border-strong: #6b6b6b;
+  --cp-text: #cccccc;
+  --cp-text-muted: #9d9d9d;
+  --cp-text-soft: #b3b3b3;
+  --cp-accent: #4daafc;
+  --cp-accent-hover: #75beff;
+  --cp-accent-soft: rgba(0, 120, 212, 0.18);
+  --cp-accent-fg: #ffffff;
   --cp-success: #4ade80;
   --cp-insiders: #087f65;
   --cp-danger: #f87171;
   --cp-warning: #fbbf24;
   --cp-link: #4da6ff;
+  --cp-info-bg: #1f2c39;
   --cp-shadow: 0 18px 48px rgba(0, 0, 0, 0.32);
   --cp-overlay: rgba(41, 41, 41, 0.88);
   --cp-panel: rgba(41, 41, 41, 0.72);
@@ -123,6 +125,73 @@ code {
   padding: clamp(20px, 3vw, 64px);
 }
 
+.view-controls:not([hidden]) {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  min-height: 61px;
+  padding: 8px;
+  background: var(--cp-bg);
+  border-bottom: 1px solid var(--cp-border);
+}
+
+.zoom-controls:not([hidden]) {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.view-controls button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 4px 12px;
+  border: 1px solid var(--cp-border);
+  border-radius: 0.625rem;
+  background: var(--cp-surface);
+  color: var(--cp-text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.view-controls button:hover,
+.zoom-controls button[aria-pressed="true"] {
+  border-color: var(--cp-accent);
+  background: var(--cp-accent-soft);
+}
+
+.zoom-controls button:disabled {
+  color: var(--cp-text-muted);
+  cursor: default;
+}
+
+.zoom-controls output {
+  min-width: 5ch;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.view-controls .theme-toggle {
+  position: absolute;
+  right: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  padding: 0;
+  border-color: transparent;
+  background: none;
+  color: var(--cp-text-muted);
+}
+
+.view-controls .theme-toggle:hover {
+  background: var(--cp-surface-soft);
+  color: var(--cp-text);
+}
+
 .masthead,
 .masthead__identity {
   display: flex;
@@ -179,9 +248,32 @@ h1 {
 }
 
 .feature-instruction {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
   margin: 0 0 24px;
-  color: var(--cp-text-soft);
-  font-size: 0.875rem;
+  padding: 16px 20px;
+  border: 1px solid var(--cp-border);
+  border-left: 3px solid var(--cp-link);
+  border-radius: 0.625rem;
+  background: var(--cp-info-bg);
+  color: var(--cp-text);
+  font-size: 1rem;
+}
+
+.feature-instruction__icon {
+  flex: none;
+  color: var(--cp-link);
+}
+
+.feature-instruction strong {
+  display: block;
+  margin-bottom: 4px;
+  font-weight: 650;
+}
+
+.feature-instruction__zoom {
+  display: none;
 }
 
 .release-layout,
@@ -432,7 +524,28 @@ h1 {
   }
 }
 
-@media (min-width: 80rem) {
+@media (min-width: 64rem) {
+  .feature-instruction__zoom {
+    display: inline;
+  }
+
+  .zoom-enabled .page-viewport {
+    position: relative;
+    overflow: clip;
+    margin-inline: auto;
+  }
+
+  .zoom-enabled .page {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: var(--page-width);
+    max-width: none;
+    margin: 0;
+    transform: scale(var(--page-scale));
+    transform-origin: top left;
+  }
+
   .masthead {
     padding-bottom: 32px;
   }
@@ -791,6 +904,10 @@ h1 {
 }
 
 @media print {
+  .view-controls { display: none !important; }
+  .feature-instruction__zoom { display: none; }
+  .zoom-enabled .page-viewport { width: auto !important; height: auto !important; overflow: visible; }
+  .zoom-enabled .page { position: static; width: auto; transform: none; }
   .page { padding: 0; }
   .release-layout { display: block; }
   .feature-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); }

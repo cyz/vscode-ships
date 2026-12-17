@@ -4,11 +4,52 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <script>
-      (() => {
-        const param = new URLSearchParams(window.location.search).get("clawpilotTheme");
-        const theme = param === "dark" ? "dark" : "light";
-        document.documentElement.setAttribute("data-theme", theme);
-      })();
+(() => {
+  const storageKey = 'vscode-ships-theme';
+  const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
+  const param = new URLSearchParams(window.location.search).get('clawpilotTheme');
+  const validTheme = value => value === 'dark' || value === 'light';
+  let savedTheme;
+  try {
+    savedTheme = localStorage.getItem(storageKey);
+  } catch (error) {
+    console.warn('Unable to read the saved theme preference.', error);
+  }
+  let preference = validTheme(param) ? param : validTheme(savedTheme) ? savedTheme : null;
+
+  function applyTheme() {
+    const theme = preference || (systemTheme.matches ? 'dark' : 'light');
+    document.documentElement.setAttribute('data-theme', theme);
+    const button = document.querySelector('.theme-toggle');
+    if (button) {
+      button.setAttribute('aria-pressed', String(theme === 'dark'));
+      button.title = `Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`;
+    }
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) {
+      meta.content = getComputedStyle(document.documentElement).getPropertyValue('--cp-bg').trim();
+    }
+  }
+
+  applyTheme();
+  systemTheme.addEventListener('change', () => {
+    if (preference === null) applyTheme();
+  });
+  document.addEventListener('DOMContentLoaded', () => {
+    document.querySelector('.view-controls').hidden = false;
+    applyTheme();
+    document.querySelector('.theme-toggle').addEventListener('click', () => {
+      preference = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      applyTheme();
+      try {
+        localStorage.setItem(storageKey, preference);
+      } catch (error) {
+        console.warn('Unable to save the theme preference.', error);
+      }
+    });
+  });
+})();
+
     </script>
     <title>VS Code Ships | December 2026</title>
     <meta name="description" content="Explore 38 December VS Code updates, from small editor improvements to agent workflows. Open any feature to read its official release notes.">
@@ -18,6 +59,18 @@
   </head>
   <body>
     <a class="skip-link" href="#release-features">Skip to the updates</a>
+    <div class="view-controls" hidden>
+      <div class="zoom-controls" role="group" aria-label="Roundup zoom" hidden>
+        <button type="button" data-zoom="out" aria-label="Zoom out">−</button>
+        <output aria-live="polite" aria-label="Zoom level">100%</output>
+        <button type="button" data-zoom="in" aria-label="Zoom in">+</button>
+        <button type="button" data-zoom="fit" aria-pressed="true">Fit</button>
+      </div>
+      <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false">
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.5 13A8.5 8.5 0 0 1 11 3.5 8.5 8.5 0 1 0 20.5 13Z"/></svg>
+      </button>
+    </div>
+    <div class="page-viewport">
     <div class="page">
       <header class="masthead">
         <div class="masthead__identity">
@@ -34,7 +87,10 @@
 
       <main>
         <p class="sr-only" id="link-behavior">Feature links open the official release notes in a new tab.</p>
-        <p class="feature-instruction">Click a feature to see more details.</p>
+        <p class="feature-instruction">
+          <svg class="feature-instruction__icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m5 3 14 9-7 1-3 7Z"/></svg>
+          <span><strong>Explore the releases.</strong> Click any feature to open its official release notes in a new tab.<span class="feature-instruction__zoom"> Use + / − to zoom, or Fit to see everything.</span></span>
+        </p>
 
         <div class="release-layout">
           <aside class="shipped" aria-labelledby="shipped-heading">
@@ -342,5 +398,71 @@
         <a href="https://github.com/cyz/vscode-ships" target="_blank" rel="noopener noreferrer">View on GitHub <span class="sr-only">(opens in a new tab)</span><span aria-hidden="true">↗</span></a>
       </footer>
     </div>
+    </div>
+    <script>
+(() => {
+  const desktop = window.matchMedia('(min-width: 64rem)');
+  const viewport = document.querySelector('.page-viewport');
+  const page = document.querySelector('.page');
+  const controls = document.querySelector('.zoom-controls');
+  const toolbar = document.querySelector('.view-controls');
+  const zoomOut = controls.querySelector('[data-zoom="out"]');
+  const zoomIn = controls.querySelector('[data-zoom="in"]');
+  const fit = controls.querySelector('[data-zoom="fit"]');
+  const output = controls.querySelector('output');
+  let scale = 1;
+  let fitting = true;
+  let frame;
+
+  function update() {
+    controls.hidden = !desktop.matches;
+    document.documentElement.classList.toggle('zoom-enabled', desktop.matches);
+    if (!desktop.matches) {
+      viewport.style.removeProperty('width');
+      viewport.style.removeProperty('height');
+      fitting = true;
+      return;
+    }
+
+    const width = Math.max(1440, document.documentElement.clientWidth);
+    page.style.setProperty('--page-width', `${width}px`);
+    const height = page.offsetHeight;
+    if (fitting) {
+      scale = Math.min(1, document.documentElement.clientWidth / width,
+        Math.max(1, window.innerHeight - toolbar.offsetHeight - 1) / height);
+    }
+    page.style.setProperty('--page-scale', scale);
+    viewport.style.width = `${width * scale}px`;
+    viewport.style.height = `${Math.ceil(height * scale)}px`;
+    output.value = `${Math.round(scale * 100)}%`;
+    zoomOut.disabled = scale <= 0.1;
+    zoomIn.disabled = scale >= 2;
+    fit.setAttribute('aria-pressed', String(fitting));
+  }
+
+  function scheduleUpdate() {
+    cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(update);
+  }
+
+  controls.addEventListener('click', event => {
+    const button = event.target.closest('button');
+    if (!button) return;
+    fitting = button === fit;
+    if (!fitting) {
+      scale = Math.max(0.1, Math.min(2, scale + (button === zoomIn ? 0.1 : -0.1)));
+    }
+    update();
+    if (fitting) window.scrollTo(0, 0);
+  });
+
+  window.addEventListener('resize', scheduleUpdate);
+  desktop.addEventListener('change', scheduleUpdate);
+  new ResizeObserver(scheduleUpdate).observe(page);
+  new ResizeObserver(scheduleUpdate).observe(toolbar);
+  update();
+})();
+
+    </script>
   </body>
 </html>
