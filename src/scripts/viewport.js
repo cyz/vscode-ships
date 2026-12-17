@@ -4,7 +4,7 @@
   const page = document.querySelector('.page');
   const toolbar = document.querySelector('.view-controls');
   // Narrowest logical page width the chart layout is designed for.
-  const minWidth = 1100;
+  const minWidth = 1500;
   let frame;
 
   function update() {

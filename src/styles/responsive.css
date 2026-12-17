@@ -350,6 +350,127 @@
   .sources {
     margin-top: 36px;
   }
+
+  /* Compact desktop layout: a shorter page needs less scaling, so text stays legible. */
+  .zoom-enabled .page {
+    padding: 14px 24px 10px;
+  }
+
+  .zoom-enabled .masthead {
+    align-items: center;
+    padding-bottom: 6px;
+  }
+
+  .zoom-enabled .brand-mark {
+    width: 40px;
+  }
+
+  .zoom-enabled h1 {
+    font-size: 26px;
+  }
+
+  .zoom-enabled .desktop-break {
+    display: none;
+  }
+
+  .zoom-enabled .masthead__meta a {
+    min-height: 24px;
+    font-size: 13px;
+  }
+
+  .zoom-enabled .masthead__meta p {
+    margin: 0;
+  }
+
+  .zoom-enabled .feature-instruction {
+    align-items: center;
+    margin-bottom: 6px;
+    padding: 6px 14px;
+    font-size: 14px;
+  }
+
+  .zoom-enabled .feature-instruction strong {
+    display: inline;
+    margin: 0 6px 0 0;
+  }
+
+  .zoom-enabled .feature-columns {
+    height: 800px;
+  }
+
+  .zoom-enabled .features {
+    inset: 7% 0 8%;
+  }
+
+  .zoom-enabled .release-column--small-quiet .features,
+  .zoom-enabled .release-column--big-quiet .features {
+    inset: 9% 0 13%;
+  }
+
+  .zoom-enabled .feature {
+    gap: 1px;
+    padding: 2px 4px;
+  }
+
+  .zoom-enabled .feature__emoji {
+    font-size: 18px;
+    line-height: 1.1;
+  }
+
+  .zoom-enabled .feature__title {
+    line-height: 1.15;
+  }
+
+  .zoom-enabled .feature__detail {
+    margin-top: 0;
+    line-height: 1.15;
+  }
+
+  .zoom-enabled .feature__status {
+    margin-top: 2px;
+  }
+
+  .zoom-enabled .sources {
+    margin-top: 6px;
+    padding: 8px 0;
+  }
+
+  .zoom-enabled .sources > div {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+  }
+
+  .zoom-enabled .sources h2 {
+    margin: 0;
+  }
+
+  .zoom-enabled .sources p {
+    max-width: none;
+    font-size: 12px;
+  }
+
+  .zoom-enabled .release-links a {
+    min-height: 28px;
+    padding: 2px 10px;
+  }
+
+  .zoom-enabled .footer {
+    padding-top: 4px;
+  }
+
+  .zoom-enabled .footer a {
+    min-height: 24px;
+  }
+
+  .view-controls:not([hidden]) {
+    padding: 2px 12px;
+  }
+
+  .view-controls .theme-toggle {
+    width: 36px;
+    min-height: 36px;
+  }
 }
 
 @media (max-width: 39.999rem) {
